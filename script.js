@@ -8,6 +8,9 @@ let gameOver = false;
 
 document.addEventListener('keydown', (e) => {
 
+    // Prevent holding key spam
+    if (e.repeat) return;
+
     if (gameOver && (e.key === 'y' || e.key === 'Y')) {
         resetGame();
         return;
